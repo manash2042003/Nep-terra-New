@@ -1,0 +1,591 @@
+/* --- Nepterra Custom Fonts --- */
+
+/* Load fonts via Google Fonts for reliable preview & browser delivery.
+   Local @font-face fallbacks remain below if you ever bundle fonts as assets. */
+@import url('https://fonts.googleapis.com/css2?family=Genos:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Genos';
+  src: url('{{ "Genos-VariableFont_wght.woff2" | asset_url }}') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('{{ "PlayfairDisplay-VariableFont_wght.woff2" | asset_url }}') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('{{ "Poppins-Regular.woff2" | asset_url }}') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --font-body-family: 'Poppins', sans-serif;
+  --font-heading-family: 'Genos', sans-serif;
+  --font-premium-family: 'Playfair Display', serif;
+
+  /* Brand color tokens (can be overridden in theme settings) */
+  --nep-luxe: #01088D;
+  --nep-active-blue: #6694F6;
+  --nep-cosmos: #000000;
+  --nep-breeze: #FFFFFF;
+  --nep-warm-bg: #F7F4EE; /* warm beige/off-white for soft backgrounds */
+  --nep-breeze-tone: #F8F9FB; /* Breeze tone requested */
+  --background-gradient: linear-gradient(180deg, var(--nep-breeze-tone) 0%, var(--nep-warm-bg) 100%);
+
+  /* Layout tokens */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 6px 18px rgba(2,6,23,0.06);
+  --shadow-glow: 0 8px 30px rgba(102,148,246,0.14);
+
+  /* Motion tokens */
+  --motion-fast: 180ms;
+  --motion-medium: 320ms;
+  --motion-slow: 560ms;
+}
+
+body {
+  font-family: var(--font-body-family);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading-family);
+}
+
+.template-collection--premium h1,
+.template-collection--premium h2 {
+  font-family: var(--font-premium-family);
+}
+
+/* ------------------------------------------------------------------
+   Utility classes to enforce brand typography (non-destructive)
+   - Use `.heading--genos` for primary headings (Genos)
+   - Use `.heading--playfair` for premium/headline headings (Playfair Display)
+   - Use `.body--poppins` to force body text to Poppins
+   - `.heading--title1` matches the guideline Title/Heading 1 (~32pt)
+   These are helpers and will not change existing defaults unless applied.
+   ------------------------------------------------------------------ */
+
+.heading--genos {
+  font-family: var(--font-heading-family) !important;
+}
+
+.heading--playfair {
+  font-family: var(--font-premium-family) !important;
+}
+
+.body--poppins {
+  font-family: var(--font-body-family) !important;
+}
+
+/* Title / Heading 1 helper — roughly 32pt (~42.667px). Use sparingly for large titles. */
+.heading--title1 {
+  font-size: 42.667px;
+  line-height: 1.05;
+  letter-spacing: 0.02rem;
+}
+
+/* Small helper to ensure headings and body don't accidentally use the same size
+   (guideline: avoid using heading and body at same size). */
+.heading--prevent-body-size {
+  font-size: inherit;
+}
+
+/* ------------------------------------------------------------------
+   Global theme styles: "Fluid Strength"
+   - Uses Nepterra Luxe as primary, Active Blue for accents, warm beige
+     backgrounds, generous spacing, rounded corners and subtle motion.
+   - Non-destructive: these rules layer on top of existing theme classes.
+   ------------------------------------------------------------------ */
+
+/* Base background and text color */
+body {
+  /* Breeze / off-white gradient background (Breeze tone → warm off-white) */
+  background: var(--background-gradient);
+  color: var(--nep-cosmos);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft page container backgrounds for editorial sections */
+.bg-warm {
+  background-color: var(--nep-warm-bg);
+}
+
+/* Rounded card and image corners to soften visuals */
+.card,
+.product-card,
+.banner__box,
+.collection__title,
+.content-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Subtle soft-focus overlay for imagery to give a matte look */
+.soft-focus::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(2,6,23,0.02));
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* Gentle gradient token from Luxe -> Active Blue used for overlays */
+.nep-gradient {
+  background: linear-gradient(135deg, var(--nep-luxe) 0%, var(--nep-active-blue) 100%);
+}
+
+/* CTA / Button styles */
+.button,
+.btn {
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+
+.button--primary,
+.btn--primary {
+  background-color: var(--nep-luxe);
+  color: var(--nep-breeze);
+  border: 1px solid rgba(1,8,141,0.06);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Evening Luxe hero styling (dark background, white headings) */
+.hero-evening {
+  --hero-heading-color: var(--nep-breeze);
+  --hero-subtext-color: rgba(255,255,255,0.9);
+  --hero-cta-bg: transparent;
+  --hero-cta-text: var(--nep-luxe);
+}
+
+.hero-evening .banner__heading,
+.hero-evening .slideshow__text .banner__heading,
+.hero-evening .h0,
+.hero-evening .h1 {
+  color: var(--hero-heading-color) !important;
+  font-family: var(--font-premium-family) !important; /* Playfair Display for premium */
+}
+
+.hero-evening .banner__text,
+.hero-evening .banner__subtext,
+.hero-evening .collection__description,
+.hero-evening .caption {
+  color: var(--hero-subtext-color) !important;
+  font-family: var(--font-body-family) !important; /* Poppins */
+}
+
+.hero-evening .button--primary,
+.hero-evening .btn--primary {
+  background: var(--nep-luxe) !important;
+  color: var(--nep-breeze) !important;
+  border-color: rgba(1,8,141,0.08) !important;
+}
+
+/* Header logo text white when header overlay is active */
+.header-wrapper .site-logo-text {
+  color: var(--nep-breeze) !important;
+}
+
+.button--primary:hover,
+.btn--primary:hover {
+  /* Active Blue as the hover accent to give energetic interaction */
+  background-color: var(--nep-active-blue);
+  color: var(--nep-breeze);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(102,148,246,0.16);
+}
+
+.button--secondary,
+.btn--secondary {
+  background-color: transparent;
+  color: var(--nep-luxe);
+  border: 1px solid var(--nep-luxe);
+}
+
+.button--secondary:hover,
+.btn--secondary:hover {
+  background: linear-gradient(90deg, rgba(102,148,246,0.06), rgba(1,8,141,0.04));
+}
+
+/* Small pill CTA for quick actions */
+.button--pill {
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+/* Hover shimmer (subtle wave) to suggest water/light movement */
+@keyframes wave-shimmer {
+  0% { transform: translateX(-30%); opacity: 0; }
+  50% { transform: translateX(30%); opacity: 0.6; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+
+.wave-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.wave-shimmer::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -50%;
+  width: 200%;
+  height: 120%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.06), rgba(255,255,255,0));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.wave-shimmer:hover::before {
+  animation: wave-shimmer 1.6s linear forwards;
+}
+
+/* Wave motif utility — gentle translucent waves you can apply to hero or large panels */
+.wave-motif {
+  position: relative;
+  overflow: hidden;
+}
+.wave-motif::after {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 60%;
+  background-image: radial-gradient(closest-side at 10% 30%, rgba(102,148,246,0.035), transparent 28%),
+                    radial-gradient(closest-side at 80% 70%, rgba(1,8,141,0.02), transparent 30%);
+  transform: rotate(-6deg);
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+/* Subtle gradient overlay transition for hero and banners */
+.banner__content .banner__box,
+.slideshow__text .banner__box {
+  transition: background-color var(--motion-medium) ease, box-shadow var(--motion-medium) ease;
+  background: linear-gradient(180deg, rgba(1,8,141,0.06), rgba(102,148,246,0.03));
+}
+
+/* Large heading scale helpers (responsive clamp) */
+.h0,
+.h1 {
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  line-height: 1.02;
+}
+.h0 {
+  font-size: clamp(40px, 6.2vw, 64px);
+}
+.h1 {
+  font-size: clamp(28px, 4.6vw, 44px);
+}
+
+/* Utility to add breathing space that follows the 8pt grid */
+.space-lg { padding: var(--space-lg); }
+.space-xl { padding: var(--space-xl); }
+
+/* Accessibility: ensure focus outlines are visible and brand-aware */
+:focus {
+  outline: 3px solid rgba(102,148,246,0.22);
+  outline-offset: 2px;
+}
+
+/* Entrance animation for subtle Framer-like transitions (CSS + small JS initializer) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate--enter {
+  animation: fade-up var(--motion-medium) cubic-bezier(.22,.9,.33,1) both;
+  will-change: transform, opacity;
+}
+
+/* ------------------------------------------------------------------
+   Global shim: map common theme heading classes to Nepterra heading fonts
+   This is non-destructive and ensures most headings use Genos by default
+   without editing every template immediately. We still keep helpers
+   so you can opt into Playfair for premium headings.
+   ------------------------------------------------------------------ */
+.title,
+.title--primary,
+.banner__heading,
+.page-title,
+.collection__title .title,
+.inline-richtext h1,
+.inline-richtext h2,
+.header__heading,
+.footer-block__heading {
+  font-family: var(--font-heading-family) !important;
+}
+
+/* Premium mapping (explicit) — apply `.heading--playfair` where you want
+   serif/premium look. Keep this small to avoid accidental overrides. */
+.template-collection--premium .title,
+.premium-heading,
+.brand-headline {
+  font-family: var(--font-premium-family) !important;
+}
+
+/* ------------------------------------------------------------------
+   Nepterra thematic utilities
+   - .nep-theme-premium: for Evening / Premium collections
+   - .nep-theme-active: for Activewear / Featured products
+   These set heading/body fonts and heading/accent colors.
+   ------------------------------------------------------------------ */
+.nep-theme-premium {
+  background: var(--nep-breeze);
+  color: var(--nep-cosmos);
+}
+
+.nep-theme-premium .title,
+.nep-theme-premium h1,
+.nep-theme-premium h2,
+.nep-theme-premium h3,
+.nep-theme-premium .collection__title .title,
+.nep-theme-premium .page-title {
+  font-family: var(--font-premium-family) !important; /* Playfair Display */
+  color: var(--nep-luxe) !important; /* Nepterra Luxe (dark blue) */
+}
+
+.nep-theme-premium .rte,
+.nep-theme-premium .caption,
+.nep-theme-premium .price,
+.nep-theme-premium p,
+.nep-theme-premium .product__title,
+.nep-theme-premium .product__description {
+  font-family: var(--font-body-family) !important; /* Poppins */
+  color: var(--nep-cosmos) !important;
+}
+
+.nep-theme-premium .button--primary {
+  background-color: var(--nep-luxe);
+  color: var(--nep-breeze);
+}
+
+.nep-theme-active {
+  background: transparent;
+  color: var(--nep-cosmos);
+}
+
+.nep-theme-active .title,
+.nep-theme-active h1,
+.nep-theme-active h2,
+.nep-theme-active h3,
+.nep-theme-active .collection__title .title,
+.nep-theme-active .page-title {
+  font-family: var(--font-heading-family) !important; /* Genos */
+  color: var(--nep-active-blue) !important; /* Active Blue accents */
+}
+
+.nep-theme-active .rte,
+.nep-theme-active .caption,
+.nep-theme-active .price,
+.nep-theme-active p,
+.nep-theme-active .product__title,
+.nep-theme-active .product__description {
+  font-family: var(--font-body-family) !important; /* Poppins */
+  color: var(--nep-cosmos) !important;
+}
+
+.nep-theme-active .button--primary {
+  background-color: var(--nep-active-blue);
+  color: var(--nep-breeze);
+}
+
+/* ------------------------------------------------------------------
+   Header: logo sizing and nav alignment fixes
+   - Reduce the visible logo height so it visually matches nav icons
+   - Constrain the logo wrapper so it doesn't push the nav out of alignment
+   - Normalize menu item vertical padding so all items align consistently
+   - Keep rules scoped and responsive; this is additive and safe.
+   ------------------------------------------------------------------ */
+.header__heading-logo {
+  max-height: 3.2rem; /* small/comfortable logo height (~51px) */
+  width: auto !important;
+  display: block;
+  object-fit: contain;
+  transition: max-height var(--motion-fast) ease, width var(--motion-fast) ease;
+}
+
+.header__heading-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 12rem; /* prevent extremely wide logos from shifting nav */
+  overflow: hidden;
+}
+
+/* Slightly larger on desktop while still balanced with header icons */
+@media screen and (min-width: 990px) {
+  .header__heading-logo {
+    max-height: 3.6rem; /* ~58px */
+  }
+
+  .header__heading-logo-wrapper {
+    max-width: 10rem;
+  }
+
+  /* Make inline menu items align vertically and use a consistent gap */
+  .header__inline-menu .list-menu--inline {
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  /* Normalize vertical padding so nav links share the same visual height */
+  .header__menu-item,
+  .list-menu__item--link {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .header__menu-item {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .header__heading-logo {
+    max-height: 2.8rem;
+  }
+
+  .header__heading-logo-wrapper {
+    max-width: 8rem;
+  }
+
+  .list-menu__item--link {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+}
+
+/* Respect the sticky/reduce-logo-size behaviour by shrinking the logo when the header scrolls */
+.scrolled-past-header .header__heading-logo {
+  max-height: 2.6rem;
+}
+
+/* Text-based site logo (fallback when no image is selected) */
+.site-logo-text {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+  color: var(--nep-luxe);
+  letter-spacing: 0.03em;
+  display: inline-block;
+  line-height: 1;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem); /* responsive but matches header icon sizing */
+  text-transform: none; /* preserve provided casing */
+  padding: 0.15rem 0.2rem;
+}
+
+/* Small tweak for the middle-center logo variant where the heading may be larger */
+@media screen and (min-width: 990px) {
+  .header--middle-center .site-logo-text {
+    font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  }
+}
+
+/* Stack logo: small icon above text (used by header fallback) */
+.site-logo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.site-logo-icon {
+  display: block;
+  width: auto;
+  max-height: 2.4rem; /* controls icon height; adjusts visually with header */
+  object-fit: contain;
+}
+
+@media screen and (min-width: 990px) {
+  .site-logo-icon {
+    max-height: 3rem;
+  }
+}
+/* --- Force Navbar and Icons to Black (override overlay styles) --- */
+
+/* Text links */
+.header-wrapper,
+.header-wrapper--overlay,
+.header--transparent {
+  color: #000000 !important;
+}
+
+.header__menu-item a,
+.header__inline-menu .list-menu__item--link,
+.header__menu-item span,
+.list-menu__item--link {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
+
+.header__menu-item a:hover,
+.header__inline-menu .list-menu__item--link:hover {
+  color: #010101 !important;
+}
+
+/* --- Force Navbar and Icons to Black (override overlay styles) --- */
+
+/* Text links */
+.header-wrapper,
+.header-wrapper--overlay,
+.header--transparent {
+  color: #000000 !important;
+}
+
+.header__menu-item a,
+.header__inline-menu .list-menu__item--link,
+.header__menu-item span,
+.list-menu__item--link {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
+
+.header__menu-item a:hover,
+.header__inline-menu .list-menu__item--link:hover {
+  color: #010101 !important;
+}
+
+/* Logo text */
+.header-wrapper .site-logo-text {
+  color: #000000 !important;
+}
+
+/* Header icons (search, account, cart) */
+.header__icon,
+.header__icon svg,
+.header__icon-wrapper svg,
+.header__icon .icon,
+.header__icon .icon path {
+  color: #000000 !important;
+  stroke: #000000 !important;
+  fill: none !important;
+}
+
+/* Make sure overlay state doesn't override */
+.header-wrapper--overlay .header__menu-item a,
+.header-wrapper--overlay .header__icon svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+
